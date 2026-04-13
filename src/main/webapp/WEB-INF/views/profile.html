@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Restaurant Profile</h2>
+
+<form th:action="@{/restaurant/update}" method="post">
+
+    <label>Name:</label>
+    <input type="text" name="name" th:placeholder="${restaurantProfile.name}"><br><br>
+
+    <label>Phone:</label>
+    <input type="text" name="phone" th:value="${restaurantProfile.phone}"><br><br>
+
+    <!-- Fix checkbox -->
+    <input type="hidden" name="active" value="false">
+
+    <label>Active:</label>
+    <input type="checkbox" name="active" value="true"
+           th:checked="${restaurantProfile.active}"><br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+<p th:text="${message}"></p>
+</body>
+</html>
